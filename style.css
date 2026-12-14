@@ -1,0 +1,65 @@
+:root {
+  --crema: #fbf6f1;   /* base, ~40% */
+  --rosa: #eed9d6;    /* secondario, ~30% */
+  --accento: #a3243b; /* spicco, ~10% */
+  --testo: #3b2b2e;
+  --bianco: #fffdfb;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  background: linear-gradient(160deg, var(--crema) 55%, var(--rosa) 55%);
+  color: var(--testo);
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif;
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bianco);
+  border-radius: 28px;
+  padding: 28px 22px;
+  box-shadow: 0 16px 40px rgb(80 30 40 / .12);
+  text-align: center;
+}
+.progress { height: 4px; background: var(--rosa); border-radius: 4px; overflow: hidden; margin-bottom: 28px; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accento); transition: width .4s; }
+.fade { animation: fade .45s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.25; overflow-wrap: anywhere; }
+h1 { font-size: 2.2rem; }
+h2 { font-size: 1.5rem; margin-bottom: 22px; }
+h2:focus { outline: none; }
+p { margin-top: 12px; }
+.heart { font-size: 2.5rem; color: var(--accento); margin-bottom: 8px; }
+.options { display: grid; gap: 12px; }
+.option, textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  border: 2px solid var(--rosa);
+  border-radius: 16px;
+  background: var(--crema);
+  padding: 14px 16px;
+}
+.option { min-height: 52px; cursor: pointer; transition: background .2s, border-color .2s; }
+.option[aria-pressed="true"] { background: var(--rosa); border-color: var(--accento); }
+textarea { min-height: 130px; resize: vertical; }
+textarea:focus, button:focus-visible { outline: 3px solid var(--accento); outline-offset: 2px; }
+.btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--accento);
+  color: var(--bianco);
+  font: 600 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+.btn:disabled { opacity: .35; cursor: default; }
+.hint { margin-top: 20px; padding: 22px 16px; border: 2px dashed var(--accento); border-radius: 18px; font: italic 1.2rem/1.5 Georgia, serif; white-space: pre-line; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
